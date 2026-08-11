@@ -42,6 +42,15 @@ class Node{
 }
 
 class Demo{
+	public static void printData(Node n1){
+		System.out.print("[");
+		while(n1!=null){
+			System.out.print(n1.data+",");
+			n1=n1.next;
+		}
+		System.out.println("\b\b]");
+	}
+	
 	public static void main(String[] args){
 		Node n1=new Node(100);
 		n1.next=new Node(200);
@@ -49,23 +58,7 @@ class Demo{
 		n1.next.next.next=new Node(400);
 		n1.next.next.next.next=new Node(500);
 		
-		Node s1;
-		s1=n1.next;
-		
-		System.out.print("[");
-		
-		while(s1!=null){
-			System.out.print(s1.data+",");
-			s1=s1.next;
-		}
-		System.out.print("\b]");
-		
-		System.out.println("[");
-		
-		while(n1!=null){
-			System.out.print(n1.data+",");
-			n1=n1.next;
-		}
-		System.out.print("\b]");
+		printData(n1);
+		printData(n1);
 	}
 }
