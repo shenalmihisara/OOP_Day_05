@@ -1,24 +1,31 @@
+class Marks{
+	int prfMarks;
+	int dbmsMarks;
+	
+	Marks(int prfMarks, int dbmsMarks){
+		this.prfMarks=prfMarks;
+		this.dbmsMarks=dbmsMarks;
+	}
+}
+
 class Student{
 	String id;
 	String name;
-	int prfMarks;
-	int dbmsMarks;
+	Marks studentMarks;
 	
 	Student(){
 		
 	}
 	
-	Student(String id, String name, int prfMarks, int dbmsMarks){
+	Student(String id, String name){
 		this.id=id;
 		this.name=name;
-		this.prfMarks=prfMarks;
-		this.dbmsMarks=dbmsMarks;
 	}
 }
 
 class Demo{
 	public static void main(String[] args){
 		Student s1;
-		s1=new Student("S001","Nimal",78,82);
+		s1=new Student("S001","Nimal");
 	}
 }
