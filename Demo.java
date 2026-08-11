@@ -17,15 +17,16 @@ class Student{
 		
 	}
 	
-	Student(String id, String name){
+	Student(String id, String name, Marks marks){
 		this.id=id;
 		this.name=name;
+		this.studentMarks=marks;
 	}
 }
 
 class Demo{
 	public static void main(String[] args){
 		Student s1;
-		s1=new Student("S001","Nimal");
+		s1=new Student("S001","Nimal",new Marks(78,82));
 	}
 }
