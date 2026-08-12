@@ -63,7 +63,7 @@ class Demo{
 	}
 }*/
 
-class Node{
+/*class Node{
 	int data;
 	Node next;
 	//Node shenal;
@@ -108,5 +108,55 @@ class Demo{
 		
 		top=n1.next;
 		printData(top);
+	}
+}*/
+
+class Node{
+	int data;
+	Node next;
+	//Node shenal;
+	
+	Node(int data){
+		this.data=data;
+	}
+}
+
+class Stack{
+	private Node top;
+	
+	public void push(int data){
+		Node n1=new Node(data);
+		n1.next=top;
+		top=n1;
+	}
+	
+	public void pop(){
+		
+	}
+	
+	public void printStack(){
+		System.out.print("[");
+		
+		while(top!=null){
+			System.out.print(top.data+",");
+			top=top.next;
+		}
+		System.out.println("\b]");
+	}
+}
+
+class Demo{
+	public static void main(String[] args){
+		Stack s1=new Stack();
+		
+		s1.push(100);
+		s1.push(200);
+		s1.push(300);
+		s1.push(400);
+		s1.push(500);
+		s1.printStack();
+		
+		s1.pop();
+		s1.printStack();
 	}
 }
