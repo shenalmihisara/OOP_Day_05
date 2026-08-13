@@ -130,24 +130,42 @@ class Stack{
 		top=n1;
 	}
 	
-	public void pop(){
-		
+	public void clear(){
+		top=null;
 	}
 	
 	public void printStack(){
 		System.out.print("[");
-		
-		while(top!=null){
-			System.out.print(top.data+",");
-			top=top.next;
+		Node temp=top;
+		while(temp!=null){
+			System.out.print(temp.data+",");
+			temp=temp.next;
 		}
-		System.out.println("\b]");
+		System.out.println(isEmpty()?"Empty":"\b]");
+	}
+	
+	public int size(){
+		Node temp=top;
+		int count=0;
+		while(temp!=null){
+			count++;
+		temp=temp.next;
+		}
+		return count;
+	}
+	
+	public boolean isEmpty(){
+		return top==null;
 	}
 }
 
 class Demo{
 	public static void main(String[] args){
 		Stack s1=new Stack();
+		s1.printStack();
+		System.out.println("Size of the Stack :"+s1.size());
+		System.out.println("Stack is Empty :"+s1.isEmpty());
+		System.out.println("-----------------------------");
 		
 		s1.push(100);
 		s1.push(200);
@@ -155,8 +173,13 @@ class Demo{
 		s1.push(400);
 		s1.push(500);
 		s1.printStack();
-		
-		s1.pop();
+		System.out.println("Size of the Stack :"+s1.size());
+		System.out.println("Stack is Empty :"+s1.isEmpty());
+		System.out.println("-----------------------------");
+
+		s1.clear();
 		s1.printStack();
+		System.out.println("Size of the Stack :"+s1.size());
+		System.out.println("Stack is Empty :"+s1.isEmpty());
 	}
 }
